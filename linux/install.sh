@@ -210,6 +210,14 @@ if [ ! -f "$HOME/.config/hypr/local.conf" ]; then
     ok "local.conf creado — edita monitores/GPU ahí"
 fi
 link_config "$LINUX_CONFIGS/hyprland/hyprland.conf" "$HOME/.config/hypr/hyprland.conf"
+# Hyprland >= 0.57 usa config Lua: si existe hyprland.lua, ignora hyprland.conf.
+# Mismo esquema: local.lua por-máquina (no versionado) + hyprland.lua compartido.
+if [ ! -f "$HOME/.config/hypr/local.lua" ]; then
+    mkdir -p "$HOME/.config/hypr"
+    cp "$LINUX_CONFIGS/hyprland/local.lua.example" "$HOME/.config/hypr/local.lua"
+    ok "local.lua creado — edita monitores/GPU ahí (Hyprland >= 0.57)"
+fi
+link_config "$LINUX_CONFIGS/hyprland/hyprland.lua" "$HOME/.config/hypr/hyprland.lua"
 # Scripts que invocan los binds (capturas de pantalla). Se enlaza el directorio
 # entero, igual que waybar/scripts, para que añadir uno nuevo no toque el instalador.
 if [ -e "$HOME/.config/hypr/scripts" ] && [ ! -L "$HOME/.config/hypr/scripts" ]; then
