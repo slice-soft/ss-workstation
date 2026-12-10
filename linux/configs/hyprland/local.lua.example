@@ -1,0 +1,26 @@
+-- SliceSoft — Hyprland overrides por-máquina (NO versionado), formato Lua
+--
+-- Copia este archivo a ~/.config/hypr/local.lua y ajústalo a tu hardware.
+-- El instalador lo crea automáticamente desde este ejemplo si no existe.
+-- Aquí va todo lo específico de tu equipo: monitores, GPU, workspaces por monitor.
+-- (Equivale a local.conf, que solo usan versiones de Hyprland < 0.57.)
+
+-- ─── Monitores ───────────────────────────────────────────────────────────────
+-- Verifica los nombres con:  hyprctl monitors
+-- Default seguro: autodetecta todas las salidas a su resolución preferida.
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1.0 })
+
+-- Ejemplo laptop + salida espejo (descomenta y ajusta):
+-- hl.monitor({ output = "eDP-1",    mode = "1920x1080@60", position = "0x0", scale = 1.0 })
+-- hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@60", position = "0x0", scale = 1.0, mirror = "eDP-1" })
+-- hl.monitor({ output = "DVI-I-1",  disabled = true })
+
+-- ─── GPU NVIDIA (descomenta solo si tu equipo tiene NVIDIA) ───────────────────
+-- hl.env("LIBVA_DRIVER_NAME", "nvidia")
+-- hl.env("GBM_BACKEND", "nvidia-drm")
+-- hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
+-- hl.env("NVD_BACKEND", "direct")
+-- hl.env("CHROME_EXTRA_FLAGS", "--force-device-scale-factor=1")
+
+-- ─── Workspaces por monitor (opcional) ───────────────────────────────────────
+-- hl.workspace_rule({ workspace = "1", monitor = "eDP-1", persistent = true, default = true })

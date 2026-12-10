@@ -58,7 +58,9 @@ Configs are **symlinked** from this repo into `~/.config` (and `~/.zshrc`), so a
 `git pull` here updates your live configs. Machine-specific bits are **not**
 versioned and stay local:
 
-- `~/.config/hypr/local.conf` — monitors / GPU (seeded from `local.conf.example`)
+- `~/.config/hypr/local.lua` — monitors / GPU / keyboards (seeded from `local.lua.example`);
+  Hyprland 0.57+ reads only the Lua config (`hyprland.lua`)
+- `~/.config/hypr/local.conf` — same, for Hyprland < 0.57 (`hyprland.conf`)
 - `~/.zshrc.local` — personal aliases / environment (sourced at the end of `~/.zshrc`)
 
 ## Pick the uwsm session at login
@@ -74,7 +76,7 @@ back on its own when it crashes, including after an update replaces glibc, GTK
 or Wayland underneath the running process.
 
 If you log into the plain **"Hyprland"** session instead, `uwsm finalize` fails
-and `hyprland.conf` falls back to launching `waybar` directly, exactly as before
+and the Hyprland config falls back to launching `waybar` directly, exactly as before
 — you just lose the auto-restart.
 
 ## Shared build tooling (`base.mk`)
