@@ -40,10 +40,12 @@ hl.config({
 -- y da por alcanzado graphical-session.target, que es quien arranca waybar.service
 -- (con Restart=on-failure, así la barra revive si se cae o tras una actualización).
 --
--- Si la sesión NO es uwsm, finalize sale con error y se lanza waybar a pelo:
--- la config sigue siendo válida en máquinas que arranquen Hyprland de forma clásica.
+-- Si la sesión NO es uwsm, finalize falla sin más: desde Hyprland 0.57 el propio
+-- compositor activa hyprland-session.target (BindsTo=graphical-session.target),
+-- que también arranca waybar.service. Por eso ya no hay fallback "|| waybar":
+-- lanzaba una segunda barra encima de la del servicio.
 hl.on("hyprland.start", function()
-    hl.exec_cmd("uwsm finalize || waybar")
+    hl.exec_cmd("uwsm finalize")
 end)
 
 -- ─── Apps ────────────────────────────────────────────────────────────────────
